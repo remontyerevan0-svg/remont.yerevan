@@ -1,1 +1,649 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ремонт квартир под ключ в Ереване — кафель, сантехника, электрика</title>
+<meta name="description" content="Ремонт квартир под ключ в Ереване: кафель, сантехника, электрика, штукатурка, полы, потолки. Смета до начала работ. Звоните: +374 93 15-67-11.">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --plaster:#EDE9E1;
+    --plaster-2:#E2DBCB;
+    --charcoal:#1B1917;
+    --charcoal-2:#242220;
+    --copper:#AD6A3C;
+    --copper-dark:#7C4A28;
+    --copper-light:#D9A876;
+    --ink:#1B1917;
+    --muted:#837C6E;
+    --muted-light:#B6ADA0;
+    --line: rgba(27,25,23,0.13);
+    --line-light: rgba(237,233,225,0.16);
+    --ff-display:'Unbounded', sans-serif;
+    --ff-body:'Inter', sans-serif;
+    --radius: 3px;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family: var(--ff-body);
+    background: var(--plaster);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  section{ padding: 64px 20px; }
+  h1,h2,h3{ font-family: var(--ff-display); line-height:1.15; letter-spacing:-0.01em; }
+  .eyebrow{
+    font-family: var(--ff-body);
+    font-weight:700;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color: var(--copper);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px; height:1px;
+    background: var(--copper);
+  }
+  .wrap{ max-width:1120px; margin:0 auto; }
+
+  /* ---------- Grout-line divider (signature element) ---------- */
+  .divider{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:28px;
+    padding: 6px 0;
+    color: var(--copper);
+    opacity:0.55;
+    user-select:none;
+  }
+  .divider span{
+    font-family: var(--ff-body);
+    font-size:14px;
+    font-weight:700;
+    line-height:1;
+  }
+  .divider.on-dark{ color: var(--copper-light); }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background: rgba(237,233,225,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    max-width:1120px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 14px 20px;
+  }
+  .logo{
+    font-family: var(--ff-display);
+    font-weight:800;
+    font-size:16px;
+    letter-spacing:-0.01em;
+  }
+  .logo span{ color: var(--copper); }
+  .nav-call{
+    display:flex; align-items:center; gap:8px;
+    font-weight:600; font-size:14px;
+    white-space:nowrap;
+  }
+  .nav-call svg{ width:18px; height:18px; color: var(--copper); flex-shrink:0; }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font-family: var(--ff-body); font-weight:700; font-size:15px;
+    padding: 15px 24px;
+    border-radius: var(--radius);
+    border:1px solid transparent;
+    cursor:pointer;
+    transition: transform .15s ease, background .15s ease, opacity .15s ease;
+    white-space:nowrap;
+  }
+  .btn:active{ transform: scale(0.97); }
+  .btn svg{ width:18px; height:18px; flex-shrink:0; }
+  .btn-primary{ background: var(--copper); color: var(--plaster); }
+  .btn-primary:hover{ background: var(--copper-dark); }
+  .btn-outline{ background:transparent; color: var(--ink); border-color: var(--ink); }
+  .btn-outline:hover{ background: var(--ink); color: var(--plaster); }
+  .btn-outline.light{ color: var(--plaster); border-color: var(--line-light); }
+  .btn-outline.light:hover{ background: var(--plaster); color: var(--charcoal); }
+  .btn-block{ width:100%; }
+  .cta-row{ display:flex; flex-direction:column; gap:12px; }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding: 56px 20px 48px;
+    overflow:hidden;
+  }
+  .tile-pattern{
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 46px 46px;
+    mask-image: linear-gradient(to bottom, black, transparent 85%);
+    opacity:0.7;
+    pointer-events:none;
+  }
+  .hero-inner{ position:relative; }
+  .hero h1{
+    font-size: 34px;
+    font-weight:800;
+    margin-bottom:18px;
+    max-width: 12ch;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color: var(--copper);
+  }
+  .hero p.lead{
+    font-size:16px;
+    color:#4a453e;
+    max-width:46ch;
+    margin-bottom:28px;
+  }
+  .hero-phone{
+    margin-top:22px;
+    font-size:13px;
+    color: var(--muted);
+    text-align:center;
+  }
+  .hero-phone a{ color: var(--ink); font-weight:700; }
+
+  /* ---------- Trust strip ---------- */
+  .trust{
+    background: var(--plaster-2);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .trust-grid{
+    display:grid; grid-template-columns: 1fr 1fr;
+    gap: 24px 16px;
+  }
+  .trust-item{ display:flex; gap:12px; align-items:flex-start; }
+  .trust-item svg{ width:22px; height:22px; color:var(--copper); flex-shrink:0; margin-top:1px; }
+  .trust-item p{ font-size:13.5px; font-weight:600; }
+
+  /* ---------- Section heads ---------- */
+  .section-head{ margin-bottom:36px; }
+  .section-head h2{ font-size:26px; font-weight:800; max-width:16ch; }
+  .section-head p{ color:var(--muted); margin-top:10px; font-size:15px; max-width:50ch; }
+
+  /* ---------- Services ---------- */
+  .services-grid{
+    display:grid; grid-template-columns: 1fr; gap:14px;
+  }
+  .service-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius: var(--radius);
+    padding:22px 20px;
+    transition: border-color .15s ease, transform .15s ease;
+  }
+  .service-card:hover{ border-color: var(--copper); transform: translateY(-2px); }
+  .service-card svg{ width:26px; height:26px; color:var(--copper); margin-bottom:14px; }
+  .service-card h3{ font-family:var(--ff-body); font-size:16px; font-weight:700; margin-bottom:6px; }
+  .service-card p{ font-size:13.5px; color:var(--muted); }
+
+  /* ---------- Portfolio ---------- */
+  .gallery{
+    display:grid; grid-template-columns: 1fr 1fr; gap:10px;
+  }
+  .gallery-item{
+    position:relative;
+    aspect-ratio: 4/5;
+    border-radius: var(--radius);
+    overflow:hidden;
+    background: var(--charcoal);
+  }
+  .gallery-item .tex{
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(var(--line-light) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-light) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .gallery-item .fill{
+    position:absolute; inset:0;
+    display:flex; align-items:flex-end;
+    padding:12px;
+  }
+  .gallery-item span{
+    position:relative;
+    color: var(--plaster);
+    font-size:12px; font-weight:600;
+    opacity:0.85;
+  }
+  .gallery-note{
+    margin-top:16px;
+    font-size:13px;
+    color:var(--muted);
+    display:flex; gap:8px; align-items:flex-start;
+  }
+  .gallery-note svg{ width:16px; height:16px; flex-shrink:0; margin-top:2px; color:var(--copper); }
+
+  /* ---------- Process ---------- */
+  .process{ background: var(--charcoal); color: var(--plaster); }
+  .process .section-head p{ color: var(--muted-light); }
+  .process-list{ display:flex; flex-direction:column; }
+  .process-item{
+    display:flex; gap:18px;
+    padding: 22px 0;
+    border-top:1px solid var(--line-light);
+  }
+  .process-item:last-child{ border-bottom:1px solid var(--line-light); }
+  .process-num{
+    font-family:var(--ff-display); font-weight:800; font-size:15px;
+    color: var(--copper-light);
+    flex-shrink:0;
+    width:34px;
+  }
+  .process-item h3{ font-family:var(--ff-body); font-size:15.5px; font-weight:700; margin-bottom:4px; }
+  .process-item p{ font-size:13.5px; color: var(--muted-light); }
+
+  /* ---------- Contact / order ---------- */
+  .contact{ background: var(--charcoal-2); color: var(--plaster); }
+  .contact-grid{ display:flex; flex-direction:column; gap:36px; }
+  .contact-info h2{ font-size:24px; font-weight:800; margin-bottom:12px; max-width:14ch; }
+  .contact-info p.lead{ color: var(--muted-light); font-size:14.5px; margin-bottom:22px; }
+  .contact-line{
+    display:flex; align-items:center; gap:12px;
+    padding:14px 0;
+    border-top:1px solid var(--line-light);
+    font-size:14.5px;
+  }
+  .contact-line:last-of-type{ border-bottom:1px solid var(--line-light); }
+  .contact-line svg{ width:19px; height:19px; color:var(--copper-light); flex-shrink:0; }
+  .contact-line strong{ font-weight:700; }
+  .contact-actions{ display:flex; flex-direction:column; gap:12px; margin-top:22px; }
+
+  .form-card{
+    background: var(--plaster);
+    color: var(--ink);
+    border-radius: var(--radius);
+    padding:24px 20px;
+  }
+  .form-card h3{ font-family:var(--ff-body); font-size:15px; font-weight:700; margin-bottom:18px; }
+  .field{ margin-bottom:14px; }
+  .field label{ display:block; font-size:12.5px; font-weight:700; margin-bottom:6px; color:#4a453e; }
+  .field input, .field select, .field textarea{
+    width:100%;
+    font-family: var(--ff-body);
+    font-size:14.5px;
+    padding:12px 13px;
+    border:1px solid var(--line);
+    border-radius: var(--radius);
+    background:#fff;
+    color: var(--ink);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:2px solid var(--copper);
+    outline-offset:1px;
+  }
+  .field textarea{ resize:vertical; min-height:80px; }
+  .form-note{ font-size:12px; color: var(--muted); margin-top:10px; }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background: var(--charcoal);
+    color: var(--muted-light);
+    padding: 28px 20px 32px;
+    font-size:12.5px;
+  }
+  .foot-inner{
+    display:flex; flex-direction:column; gap:14px;
+    align-items:flex-start;
+  }
+  .foot-inner a.foot-phone{ color: var(--plaster); font-weight:700; }
+
+  /* ---------- Sticky mobile call bar ---------- */
+  .mobile-bar{
+    position:fixed; left:0; right:0; bottom:0; z-index:60;
+    display:flex; gap:10px;
+    padding:10px;
+    background: rgba(27,25,23,0.96);
+    backdrop-filter: blur(6px);
+  }
+  .mobile-bar .btn{ flex:1; padding:13px 10px; font-size:13.5px; }
+
+  @media (min-width: 768px){
+    section{ padding: 96px 40px; }
+    .hero{ padding: 84px 40px 90px; }
+    .nav{ padding: 18px 40px; }
+    .hero h1{ font-size:52px; max-width:14ch; }
+    .hero p.lead{ font-size:18px; }
+    .hero-inner{ max-width:640px; }
+    .cta-row{ flex-direction:row; }
+    .cta-row .btn{ width:auto; }
+    .hero-phone{ text-align:left; }
+    .trust-grid{ grid-template-columns: repeat(4,1fr); }
+    .section-head h2{ font-size:36px; }
+    .services-grid{ grid-template-columns: repeat(3,1fr); }
+    .gallery{ grid-template-columns: repeat(4,1fr); }
+    .process-list{ }
+    .process-item{ align-items:center; }
+    .contact-grid{ flex-direction:row; align-items:flex-start; }
+    .contact-info{ flex:1; }
+    .form-card{ flex:1; max-width:440px; padding:32px; }
+    .foot-inner{ flex-direction:row; justify-content:space-between; width:100%; align-items:center; }
+    .mobile-bar{ display:none; }
+    body{ padding-bottom:0; }
+  }
+
+  @media (prefers-reduced-motion: no-preference){
+    .reveal{ opacity:0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in{ opacity:1; transform:none; }
+  }
+
+  body{ padding-bottom: 68px; }
+  @media (min-width: 768px){ body{ padding-bottom:0; } }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="nav">
+    <div class="logo">ЕРЕВАН<span>РЕМОНТ</span></div>
+    <a class="nav-call" href="tel:+37493156711">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1v3.5c0 .6-.4 1-1 1C10.7 21.1 2.9 13.3 2.9 3.9c0-.6.4-1 1-1H7.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
+      +374 93 15-67-11
+    </a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="tile-pattern" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <p class="eyebrow">Ремонт квартир в Ереване</p>
+    <h1>Ремонт под ключ, <em>который сдают вовремя</em></h1>
+    <p class="lead">Демонтаж, сантехника, электрика, кафель, штукатурка, полы и потолки — одна бригада ведёт объект от замера до сдачи ключей.</p>
+    <div class="cta-row">
+      <a href="tel:+37493156711" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1v3.5c0 .6-.4 1-1 1C10.7 21.1 2.9 13.3 2.9 3.9c0-.6.4-1 1-1H7.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
+        Позвонить
+      </a>
+      <a href="https://wa.me/37493156711?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82" target="_blank" rel="noopener" class="btn btn-outline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.5 11.9c0 4.7-3.9 8.6-8.6 8.6-1.5 0-2.9-.4-4.2-1.1L3 20.5l1.1-4.5a8.5 8.5 0 0 1-1.2-4.4c0-4.7 3.9-8.6 8.6-8.6s8.6 3.7 8.6 8.9z"/><path d="M8.5 8.7c.1-.3.4-.5.7-.5h.7c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .5-.1.6l-.6.7c-.1.1-.1.3 0 .4.4.8 1.5 1.9 2.3 2.3.1.1.3.1.4 0l.7-.6c.2-.1.4-.2.6-.1l1.7.7c.2.1.4.3.4.5v.7c0 .3-.2.6-.5.7-1.9.8-4.6-.3-6.2-1.9-1.6-1.6-2.7-4.3-1.9-6.2z"/></svg>
+        Написать в WhatsApp
+      </a>
+    </div>
+    <p class="hero-phone">Звоните с 9:00 до 21:00 — <a href="tel:+37493156711">+374 93 15-67-11</a></p>
+  </div>
+</section>
+
+<!-- ============ TRUST STRIP ============ -->
+<section class="trust reveal">
+  <div class="wrap trust-grid">
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 17V7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg>
+      <p>Своя бригада мастеров без субподряда</p>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+      <p>Смета до начала работ, без скрытых доплат</p>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20h16M6 20V10l6-6 6 6v10M9 20v-6h6v6"/></svg>
+      <p>Работаем по договору на весь Ереван</p>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/></svg>
+      <p>Гарантия на выполненные работы</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"><span>+</span><span>+</span><span>+</span><span>+</span><span>+</span></div>
+
+<!-- ============ SERVICES ============ -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Услуги</p>
+      <h2>Всё для ремонта — от чернового до финишного</h2>
+      <p>Берём объект целиком или отдельные виды работ — как вам удобнее.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>
+        <h3>Ремонт под ключ</h3>
+        <p>От демонтажа и черновых работ до финишной отделки и мебели.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>
+        <h3>Кафель и плитка</h3>
+        <p>Укладка плитки в ванной, на кухне и полах — ровно, без пустот.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3c0 3 1.5 3.5 1.5 6a3.5 3.5 0 1 1-7 0C2.5 6.5 4 6 4 3"/><path d="M8 12v4a4 4 0 0 0 4 4h1"/><circle cx="18" cy="17" r="3"/></svg>
+        <h3>Сантехника</h3>
+        <p>Разводка труб, замена стояков, установка сантехники и смесителей.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+        <h3>Электрика</h3>
+        <p>Проводка с нуля, щитки, розетки, освещение по проекту.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 20l7-7M14 3l7 7-11 11H6v-4z"/></svg>
+        <h3>Штукатурка и шпаклёвка</h3>
+        <p>Выравнивание стен и потолков под покраску, обои или плитку.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v4M5 8l3 2M19 8l-3 2M4 20c0-3 3.5-5 8-5s8 2 8 5"/></svg>
+        <h3>Покраска и обои</h3>
+        <p>Ровный цвет и чистые линии — покраска, поклейка обоев, декор.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12h20M2 17h20M6 7h12l-2 5H8z"/></svg>
+        <h3>Полы</h3>
+        <p>Стяжка, тёплый пол, ламинат, паркет и керамогранит.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l9-5 9 5"/><path d="M4 8v3M20 8v3M8 6v3M16 6v3"/><path d="M3 11h18"/></svg>
+        <h3>Потолки</h3>
+        <p>Натяжные потолки, гипсокартон, встроенное освещение.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"><span>+</span><span>+</span><span>+</span><span>+</span><span>+</span></div>
+
+<!-- ============ PORTFOLIO ============ -->
+<section id="works">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Работы</p>
+      <h2>Объекты, которые мы сдали</h2>
+      <p>Несколько последних проектов в Ереване.</p>
+    </div>
+    <div class="gallery">
+      <div class="gallery-item reveal"><div class="tex"></div><div class="fill"><span>Кухня · Аджапняк</span></div></div>
+      <div class="gallery-item reveal"><div class="tex"></div><div class="fill"><span>Ванная · Малатия</span></div></div>
+      <div class="gallery-item reveal"><div class="tex"></div><div class="fill"><span>Гостиная · Центр</span></div></div>
+      <div class="gallery-item reveal"><div class="tex"></div><div class="fill"><span>Спальня · Аван</span></div></div>
+    </div>
+    <p class="gallery-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+      Это места под фотографии ваших объектов. Замените блоки <code>.gallery-item</code> в файле на теги <code>&lt;img src="images/work1.jpg"&gt;</code> — инструкция в README.
+    </p>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Как мы работаем</p>
+      <h2>Четыре шага до новой квартиры</h2>
+    </div>
+    <div class="process-list">
+      <div class="process-item reveal">
+        <div class="process-num">01</div>
+        <div><h3>Заявка и выезд на замер</h3><p>Приезжаем в удобное время, смотрим объект, обсуждаем задачи.</p></div>
+      </div>
+      <div class="process-item reveal">
+        <div class="process-num">02</div>
+        <div><h3>Смета и договор</h3><p>Фиксируем виды работ, сроки и стоимость — без сюрпризов.</p></div>
+      </div>
+      <div class="process-item reveal">
+        <div class="process-num">03</div>
+        <div><h3>Ремонт по графику</h3><p>Бригада работает по плану, вы получаете отчёт о прогрессе.</p></div>
+      </div>
+      <div class="process-item reveal">
+        <div class="process-num">04</div>
+        <div><h3>Сдача объекта и гарантия</h3><p>Принимаете работу, получаете гарантию на выполненный ремонт.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider on-dark" aria-hidden="true" style="background:var(--charcoal-2)"><span>+</span><span>+</span><span>+</span><span>+</span><span>+</span></div>
+
+<!-- ============ CONTACT / ORDER ============ -->
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+
+    <div class="contact-info reveal">
+      <p class="eyebrow">Контакты</p>
+      <h2>Оставим заявку — перезвоним в течение дня</h2>
+      <p class="lead">Работаем по Еревану и пригородам. Выезд на замер бесплатный.</p>
+
+      <div class="contact-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1v3.5c0 .6-.4 1-1 1C10.7 21.1 2.9 13.3 2.9 3.9c0-.6.4-1 1-1H7.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
+        <span>Телефон / WhatsApp: <strong>+374 93 15-67-11</strong></span>
+      </div>
+      <div class="contact-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Ереван и пригороды</span>
+      </div>
+      <div class="contact-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <span>Ежедневно, 9:00–21:00</span>
+      </div>
+
+      <div class="contact-actions">
+        <a href="tel:+37493156711" class="btn btn-primary btn-block">Позвонить сейчас</a>
+        <a href="https://wa.me/37493156711" target="_blank" rel="noopener" class="btn btn-outline light btn-block">Написать в WhatsApp</a>
+      </div>
+    </div>
+
+    <form class="form-card reveal" id="order-form">
+      <h3>Или оставьте заявку</h3>
+      <div class="field">
+        <label for="name">Имя</label>
+        <input type="text" id="name" name="name" placeholder="Как к вам обращаться" required>
+      </div>
+      <div class="field">
+        <label for="phone">Телефон</label>
+        <input type="tel" id="phone" name="phone" placeholder="+374 __ ______" required>
+      </div>
+      <div class="field">
+        <label for="service">Вид работ</label>
+        <select id="service" name="service">
+          <option>Ремонт под ключ</option>
+          <option>Кафель и плитка</option>
+          <option>Сантехника</option>
+          <option>Электрика</option>
+          <option>Штукатурка и шпаклёвка</option>
+          <option>Покраска и обои</option>
+          <option>Полы</option>
+          <option>Потолки</option>
+          <option>Другое</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="message">Комментарий</label>
+        <textarea id="message" name="message" placeholder="Площадь, район, сроки — что важно знать"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Отправить в WhatsApp</button>
+      <p class="form-note">Заявка откроется в WhatsApp — останется нажать «Отправить».</p>
+    </form>
+
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap foot-inner">
+    <div>© <span id="year"></span> ЕревանРемонт. Все права защищены.</div>
+    <a class="foot-phone" href="tel:+37493156711">+374 93 15-67-11</a>
+  </div>
+</footer>
+
+<!-- ============ MOBILE STICKY BAR ============ -->
+<div class="mobile-bar">
+  <a href="tel:+37493156711" class="btn btn-primary">Позвонить</a>
+  <a href="https://wa.me/37493156711" target="_blank" rel="noopener" class="btn btn-outline light" style="border-color:var(--line-light); color:var(--plaster);">WhatsApp</a>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Order form -> WhatsApp deep link
+  document.getElementById('order-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    var service = document.getElementById('service').value;
+    var message = document.getElementById('message').value.trim();
+
+    var text = 'Здравствуйте! Хочу заказать ремонт.%0A' +
+      'Имя: ' + encodeURIComponent(name) + '%0A' +
+      'Телефон: ' + encodeURIComponent(phone) + '%0A' +
+      'Вид работ: ' + encodeURIComponent(service) +
+      (message ? '%0AКомментарий: ' + encodeURIComponent(message) : '');
+
+    window.open('https://wa.me/37493156711?text=' + text, '_blank');
+  });
+
+  // Scroll reveal
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+
+</body>
+</html>
